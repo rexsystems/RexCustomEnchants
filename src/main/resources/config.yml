@@ -1,0 +1,483 @@
+# RexCustomEnchants by RexSystems
+# Docs: https://docs.rexsystems.me/rexcustomenchants/
+#
+# Text uses MiniMessage (<red>, <#ff8800>, <gradient:...>). & color codes work too.
+# Enchants live in the enchants/ folder next to this file. Every .yml file in it is loaded.
+
+config-version: 1
+
+# --------------------------------------------------------------------------
+# Rarities. Order goes from 1 (most common) up. Weight decides how often the
+# rarity is picked for random books (loot chests, mob drops, enchanting table).
+#   success / destroy: the range a new book's chances are rolled in
+#   dust: the range mystery dust of this rarity opens into
+#   enchanter-cost: price of a random book in /enchanter
+#   alchemist-cost: price to combine two books or two dusts in /alchemist
+#   tinkerer-exp: experience given back per level in /tinkerer
+# --------------------------------------------------------------------------
+rarities:
+  common:
+    name: Common
+    color: '<gray>'
+    order: 1
+    weight: 50
+    success: 60-100
+    destroy: 0-25
+    dust: 1-5
+    enchanter-cost: 15
+    alchemist-cost: 5
+    tinkerer-exp: 3
+    material: ENCHANTED_BOOK
+    custom-model-data: 0
+  uncommon:
+    name: Uncommon
+    color: '<green>'
+    order: 2
+    weight: 30
+    success: 50-95
+    destroy: 5-30
+    dust: 2-8
+    enchanter-cost: 25
+    alchemist-cost: 8
+    tinkerer-exp: 5
+    material: ENCHANTED_BOOK
+    custom-model-data: 0
+  rare:
+    name: Rare
+    color: '<aqua>'
+    order: 3
+    weight: 14
+    success: 40-90
+    destroy: 10-40
+    dust: 3-10
+    enchanter-cost: 40
+    alchemist-cost: 12
+    tinkerer-exp: 8
+    material: ENCHANTED_BOOK
+    custom-model-data: 0
+  epic:
+    name: Epic
+    color: '<light_purple>'
+    order: 4
+    weight: 5
+    success: 30-80
+    destroy: 15-50
+    dust: 4-12
+    enchanter-cost: 60
+    alchemist-cost: 18
+    tinkerer-exp: 12
+    material: ENCHANTED_BOOK
+    custom-model-data: 0
+  legendary:
+    name: Legendary
+    color: '<gold>'
+    order: 5
+    weight: 1
+    success: 20-70
+    destroy: 20-60
+    dust: 5-15
+    enchanter-cost: 90
+    alchemist-cost: 25
+    tinkerer-exp: 18
+    material: ENCHANTED_BOOK
+    custom-model-data: 0
+
+# --------------------------------------------------------------------------
+# How custom enchants fit on items
+# --------------------------------------------------------------------------
+slots:
+  # How many custom enchants an item can hold before orbs.
+  default: 6
+  # The most an item can reach with orbs.
+  max: 12
+  # Players with rexcustomenchants.slots.<number> get that many base slots
+  # instead of the default, for example rexcustomenchants.slots.8. Checked up to this number.
+  permission-max: 20
+
+books:
+  # Applying a book of the same enchant and level raises it by one, like the anvil.
+  combine-same-level: true
+  # When a book fails without destroying the item, the item also loses one slot.
+  failure-removes-slot: false
+  # Random levels lean low (level 1 most common). Set false for even odds.
+  favor-low-levels: true
+
+lore:
+  # {color} rarity color, {name} enchant name, {level} level, {rarity} rarity name
+  enchant-format: '<!italic>{color}{name} {level}'
+  roman-levels: true
+  # Hide the "I" for enchants that only have one level.
+  hide-level-one: true
+  # Show each enchant's description under it on items (books always show it).
+  show-descriptions: false
+  description-format: '<!italic><dark_gray>  {line}'
+  show-slots: true
+  slots-format: '<!italic><dark_gray>Enchant slots: <gray>{used}<dark_gray>/<gray>{max}'
+  protected-line: '<!italic><white><bold>PROTECTED</bold> <gray>(white scroll)'
+  holy-line: '<!italic><yellow><bold>HOLY</bold> <gray>(kept on death)'
+  blank-line-after: false
+  # Make items with custom enchants glint even without vanilla enchants.
+  glint: true
+
+# --------------------------------------------------------------------------
+# Effects
+# --------------------------------------------------------------------------
+effects:
+  # Total damage multiplier from all enchants on one hit is kept between these.
+  max-damage-multiplier: 3.0
+  # The most damage all enchants together can take off one hit (0.8 = 80%).
+  max-damage-reduction: 0.8
+  # Area effects (@Nearby) never hit players when false.
+  nearby-hits-players: true
+  # Area effects never hit tamed pets, villagers and armor stands.
+  nearby-skips-friendly: true
+  # Most blocks vein miner / area mining may break at once.
+  max-extra-blocks: 64
+  # Blocks area and vein mining never break.
+  unbreakable-blocks:
+    - BEDROCK
+    - BARRIER
+    - SPAWNER
+    - END_PORTAL_FRAME
+    - REINFORCED_DEEPSLATE
+    - COMMAND_BLOCK
+  # Worlds where no custom enchant works.
+  disabled-worlds: []
+  # Show an action bar when an enchant triggers.
+  trigger-notification:
+    enabled: false
+    format: '<gray>⚡ {color}{name} <gray>triggered'
+  # Bow enchants also work on extra arrows from Volley.
+  volley-copies-enchants: true
+
+# Double drops and similar effects ignore blocks a player placed, so ore can't
+# be placed and mined again for free loot. Tracked blocks (wildcards allowed):
+placed-block-tracking:
+  enabled: true
+  blocks:
+    - '*_ORE'
+    - ANCIENT_DEBRIS
+    - AMETHYST_CLUSTER
+    - '*_LOG'
+    - '*_STEM'
+
+# --------------------------------------------------------------------------
+# Where players get books besides the GUIs
+# --------------------------------------------------------------------------
+enchanting-table:
+  enabled: true
+  # Chance in percent to add one custom enchant, at 30 levels. Lower costs scale it down.
+  chance: 35
+loot-chests:
+  enabled: true
+  # Chance in percent that a generated loot chest gets a random book.
+  chance: 12
+mob-drops:
+  enabled: true
+  # Chance in percent that a hostile mob killed by a player drops a random book.
+  chance: 0.4
+fishing-loot:
+  enabled: true
+  chance: 1.0
+
+# --------------------------------------------------------------------------
+# Anvil and grindstone
+# --------------------------------------------------------------------------
+anvil:
+  # Merge custom enchants when combining two items of the same type.
+  combine-items: true
+  # Experience levels added per custom enchant moved over.
+  cost-per-enchant: 2
+grindstone:
+  # Remove custom enchants (and slot orbs) with the grindstone.
+  remove-custom: true
+
+# --------------------------------------------------------------------------
+# Money and experience
+# --------------------------------------------------------------------------
+economy:
+  # EXP_LEVELS, EXP_POINTS or VAULT (needs Vault and an economy plugin).
+  currency: EXP_LEVELS
+  # How costs show in menus and messages for each currency.
+  format:
+    EXP_LEVELS: '{amount} levels'
+    EXP_POINTS: '{amount} XP'
+    VAULT: '${amount}'
+
+tinkerer:
+  enabled: true
+  # What players get for books: DUST (mystery dust of the book's rarity) or EXP.
+  book-reward: DUST
+  # Items with enchants always give experience: tinkerer-exp of the rarity times the level.
+
+alchemist:
+  enabled: true
+  # Success of the combined book: AVERAGE of both, or HIGHEST.
+  book-success: AVERAGE
+
+enchanter:
+  enabled: true
+
+holy-scroll:
+  # A holy item is used up when it saves the item once.
+  consume-on-use: true
+
+black-scroll:
+  # Success chance of the book a black scroll takes out.
+  success: 90
+  destroy: 0
+
+# --------------------------------------------------------------------------
+# Special items. {color}, {rarity}, {name}, {level}, {success}, {destroy},
+# {percent}, {slots}, {max_level}, {applies} are filled in where they make sense.
+# --------------------------------------------------------------------------
+items:
+  book:
+    name: '<!italic>{color}<bold>{name} {level}'
+    lore:
+      - '<!italic>{color}{rarity} enchant'
+      - ''
+      - '{description}'
+      - ''
+      - '<!italic><green>{success}% success rate'
+      - '<!italic><red>{destroy}% destroy rate'
+      - '<!italic><gray>Applies to: <white>{applies}'
+      - '<!italic><gray>Max level: <white>{max_level}'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to apply.'
+    description-format: '<!italic><gray>{line}'
+  dust:
+    material: SUGAR
+    custom-model-data: 0
+    name: '<!italic>{color}<bold>{rarity} Dust <gray>(+{percent}%)'
+    lore:
+      - '<!italic><gray>Raises the success rate of a'
+      - '<!italic>{color}{rarity} <gray>book by <white>{percent}%<gray>.'
+      - ''
+      - '<!italic><dark_gray>Drag onto a book to use.'
+  any-dust:
+    material: GLOWSTONE_DUST
+    custom-model-data: 0
+    name: '<!italic><yellow><bold>Magic Dust <gray>(+{percent}%)'
+    lore:
+      - '<!italic><gray>Raises the success rate of'
+      - '<!italic><gray>any book by <white>{percent}%<gray>.'
+      - ''
+      - '<!italic><dark_gray>Drag onto a book to use.'
+  mystery-dust:
+    material: GUNPOWDER
+    custom-model-data: 0
+    name: '<!italic>{color}<bold>Mystery {rarity} Dust'
+    lore:
+      - '<!italic><gray>Right click to reveal'
+      - '<!italic><gray>between <white>{min}% <gray>and <white>{max}%<gray>.'
+  white-scroll:
+    material: PAPER
+    custom-model-data: 0
+    name: '<!italic><white><bold>White Scroll'
+    lore:
+      - '<!italic><gray>Protects an item from being'
+      - '<!italic><gray>destroyed by a failed book once.'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to use.'
+  black-scroll:
+    material: INK_SAC
+    custom-model-data: 0
+    name: '<!italic><dark_gray><bold>Black Scroll'
+    lore:
+      - '<!italic><gray>Takes a random custom enchant'
+      - '<!italic><gray>off an item and turns it into a'
+      - '<!italic><gray>book with <white>{success}% <gray>success.'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to use.'
+  transmog-scroll:
+    material: MAP
+    custom-model-data: 0
+    name: '<!italic><light_purple><bold>Transmog Scroll'
+    lore:
+      - '<!italic><gray>Sorts the enchants on an item'
+      - '<!italic><gray>from rarest to most common.'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to use.'
+  holy-scroll:
+    material: GLOW_INK_SAC
+    custom-model-data: 0
+    name: '<!italic><yellow><bold>Holy Scroll'
+    lore:
+      - '<!italic><gray>The item stays with you'
+      - '<!italic><gray>when you die, once.'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to use.'
+  randomizer-scroll:
+    material: FLOWER_BANNER_PATTERN
+    custom-model-data: 0
+    name: '<!italic><aqua><bold>Randomizer Scroll'
+    lore:
+      - '<!italic><gray>Rerolls the success rate of a book'
+      - '<!italic><gray>within its rarity''s range.'
+      - ''
+      - '<!italic><dark_gray>Drag onto a book to use.'
+  orb:
+    material: ENDER_EYE
+    custom-model-data: 0
+    name: '<!italic><gold><bold>Slot Orb <gray>(+{slots})'
+    lore:
+      - '<!italic><gray>Adds <white>{slots} <gray>enchant slot(s) to an item,'
+      - '<!italic><gray>up to <white>{max}<gray>.'
+      - ''
+      - '<!italic><dark_gray>Drag onto an item to use.'
+
+# --------------------------------------------------------------------------
+# Menus
+# --------------------------------------------------------------------------
+menus:
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: ' '
+  enchanter:
+    title: '<dark_gray>Enchanter'
+    rows: 3
+    # Slot for each rarity's book.
+    slots:
+      common: 11
+      uncommon: 12
+      rare: 13
+      epic: 14
+      legendary: 15
+    item-name: '<!italic>{color}<bold>{rarity} Book'
+    item-lore:
+      - '<!italic><gray>A random {color}{rarity} <gray>enchant book.'
+      - ''
+      - '<!italic><gray>Price: <white>{price}'
+      - ''
+      - '<!italic>{status}'
+    can-buy: '<green>Click to buy'
+    cannot-buy: '<red>You can''t afford this'
+  tinkerer:
+    title: '<dark_gray>Tinkerer'
+    accept-name: '<!italic><green><bold>Trade'
+    accept-lore:
+      - '<!italic><gray>Trade the books and items on the left'
+      - '<!italic><gray>for what is shown on the right.'
+      - ''
+      - '<!italic><gray>Experience: <white>{exp} levels'
+    info-name: '<!italic><yellow>How it works'
+    info-lore:
+      - '<!italic><gray>Put books and enchanted items in the'
+      - '<!italic><gray>left side. Books turn into mystery dust,'
+      - '<!italic><gray>enchanted items into experience.'
+  alchemist:
+    title: '<dark_gray>Alchemist'
+    accept-name: '<!italic><green><bold>Combine'
+    accept-lore:
+      - '<!italic><gray>Price: <white>{price}'
+    nothing-name: '<!italic><red>Nothing to combine'
+    nothing-lore:
+      - '<!italic><gray>Two books of the same enchant and level'
+      - '<!italic><gray>make one book a level higher.'
+      - '<!italic><gray>Two dusts of the same rarity add up.'
+  list:
+    title: '<dark_gray>Custom enchants <gray>({page}/{pages})'
+    item-lore:
+      - '<!italic>{color}{rarity}'
+      - ''
+      - '{description}'
+      - ''
+      - '<!italic><gray>Applies to: <white>{applies}'
+      - '<!italic><gray>Max level: <white>{max_level}'
+    admin-hint: '<!italic><dark_gray>Admin: right click for a max level book'
+    description-format: '<!italic><gray>{line}'
+    previous: '<!italic><yellow>Previous page'
+    next: '<!italic><yellow>Next page'
+    filter: '<!italic><yellow>Rarity: <white>{rarity}'
+    filter-all: All
+    filter-hint: '<!italic><gray>Click to change'
+
+sounds:
+  success: 'minecraft:block.enchantment_table.use'
+  fail: 'minecraft:block.anvil.land'
+  destroy: 'minecraft:entity.item.break'
+  buy: 'minecraft:entity.experience_orb.pickup'
+  click: 'minecraft:ui.button.click'
+
+messages:
+  prefix: '<gradient:#9b5cff:#ff6ad5><bold>Enchants</bold></gradient> <dark_gray>» '
+  no-permission: '{prefix}<red>You can''t do that.'
+  player-only: '{prefix}<red>Only players can do that.'
+  player-not-found: '{prefix}<red>No online player called <white>{player}<red>.'
+  unknown-enchant: '{prefix}<red>No enchant called <white>{enchant}<red>. Try <white>/ce list<red>.'
+  unknown-rarity: '{prefix}<red>No rarity called <white>{rarity}<red>.'
+  unknown-scroll: '{prefix}<red>Scroll types: <white>white, black, transmog, holy, randomizer<red>.'
+  not-a-number: '{prefix}<red><white>{value}</white> is not a valid number.'
+  reloaded: '{prefix}<green>Reloaded {count} enchants in {rarities} rarities.'
+  reload-warnings: '{prefix}<yellow>{count} problem(s) in the enchant files, see the console.'
+  hold-item: '{prefix}<red>Hold an item first.'
+  creative: '{prefix}<red>Switch out of creative mode to apply books and scrolls.'
+  stacked: '{prefix}<red>Unstack the item first, enchants go on one item at a time.'
+  # Applying
+  applied: '{prefix}<green>Applied {color}{name} {level}<green>.'
+  upgraded: '{prefix}<green>Upgraded {color}{name}<green> to level {level}.'
+  failed: '{prefix}<red>The {color}{name}<red> book failed.'
+  failed-slot: '{prefix}<red>The {color}{name}<red> book failed and the item lost a slot.'
+  destroyed: '{prefix}<dark_red><bold>Your item was destroyed</bold> <red>by a failed {color}{name}<red> book.'
+  saved-by-scroll: '{prefix}<yellow>The book failed, but the white scroll saved your item.'
+  wrong-item: '{prefix}<red>{color}{name}<red> doesn''t go on this item.'
+  too-high: '{prefix}<red>That level is above the maximum.'
+  already-has: '{prefix}<red>The item already has {color}{name} {level}<red>.'
+  conflict: '{prefix}<red>{color}{name}<red> can''t go with {other}<red>.'
+  no-slots: '{prefix}<red>No enchant slots left. Use a slot orb for more.'
+  disabled: '{prefix}<red>That enchant is turned off.'
+  # Dust and scrolls
+  dust-applied: '{prefix}<green>Book success raised to <white>{success}%<green>.'
+  dust-wrong-rarity: '{prefix}<red>This dust only works on {color}{rarity}<red> books.'
+  dust-full: '{prefix}<red>This book already has 100% success.'
+  dust-revealed: '{prefix}<green>The mystery dust turned into {color}{rarity} dust <white>+{percent}%<green>.'
+  white-applied: '{prefix}<green>The item is now protected from one failed book.'
+  white-already: '{prefix}<red>The item is already protected.'
+  black-empty: '{prefix}<red>The item has no custom enchants to take out.'
+  black-applied: '{prefix}<green>Took {color}{name} {level}<green> off the item.'
+  transmog-applied: '{prefix}<green>Enchants sorted by rarity.'
+  holy-applied: '{prefix}<green>The item will stay with you when you die, once.'
+  holy-already: '{prefix}<red>The item is already holy.'
+  holy-saved: '{prefix}<yellow>{count} holy item(s) stayed with you.'
+  randomizer-applied: '{prefix}<green>Book success rerolled to <white>{success}%<green>.'
+  orb-applied: '{prefix}<green>The item now has <white>{slots}<green> enchant slots.'
+  orb-full: '{prefix}<red>The item already has the most slots it can have.'
+  no-custom-enchants: '{prefix}<red>That item has no custom enchants.'
+  # GUIs
+  menu-disabled: '{prefix}<red>That menu is turned off.'
+  cannot-afford: '{prefix}<red>You need <white>{price}<red>.'
+  bought: '{prefix}<green>You bought a {color}{rarity}<green> book for <white>{price}<green>.'
+  inventory-full: '{prefix}<yellow>Your inventory was full, so some items dropped at your feet.'
+  tinkerer-nothing: '{prefix}<red>Put books or enchanted items in the left side first.'
+  tinkerer-done: '{prefix}<green>Traded {count} item(s).'
+  alchemist-done: '{prefix}<green>Combined into {result}<green>.'
+  alchemist-invalid: '{prefix}<red>Those two can''t be combined.'
+  vault-missing: '{prefix}<red>The server''s economy isn''t available right now.'
+  # Admin
+  given: '{prefix}<green>Gave <white>{player}</white> {item}<green>.'
+  enchant-added: '{prefix}<green>Added {color}{name} {level}<green> to <white>{player}</white>''s item.'
+  enchant-removed: '{prefix}<green>Removed {color}{name}<green> from <white>{player}</white>''s item.'
+  enchants-cleared: '{prefix}<green>Removed every custom enchant from <white>{player}</white>''s item.'
+  info-header: '{prefix}<gray>Custom enchants on this item (<white>{used}/{max}</white> slots):'
+  info-line: '<dark_gray> - {color}{name} {level} <dark_gray>({id})'
+  list-header: '{prefix}<gray>{count} custom enchants:'
+  list-line: '<dark_gray> - {color}{name} <dark_gray>(max {max_level}) <gray>{applies}'
+  help:
+    - '<gradient:#9b5cff:#ff6ad5><bold>RexCustomEnchants</bold></gradient> <gray>commands'
+    - '<white>/enchanter</white> <gray>buy random enchant books'
+    - '<white>/tinkerer</white> <gray>trade books and gear for dust and experience'
+    - '<white>/alchemist</white> <gray>combine books and dust'
+    - '<white>/enchants</white> <gray>browse every custom enchant'
+    - '<white>/ce info</white> <gray>see the enchants on your held item'
+  admin-help:
+    - '<gray>Admin:'
+    - '<white>/ce give <player> <enchant> [level]</white> <gray>add to held item'
+    - '<white>/ce remove <player> <enchant></white> <gray>/ <white>/ce clear <player>'
+    - '<white>/ce book <player> <enchant> [level] [success] [destroy] [amount]'
+    - '<white>/ce randombook <player> <rarity> [amount]'
+    - '<white>/ce dust <player> <rarity|any> <percent> [amount]'
+    - '<white>/ce mysterydust <player> <rarity> [amount]'
+    - '<white>/ce scroll <player> <white|black|transmog|holy|randomizer> [amount]'
+    - '<white>/ce orb <player> <slots> [amount]'
+    - '<white>/ce list</white> <gray>/ <white>/ce reload'

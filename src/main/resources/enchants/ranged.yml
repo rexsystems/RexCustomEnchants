@@ -1,0 +1,190 @@
+# Bow, crossbow and trident enchants. See weapons.yml for the format.
+# BOW triggers when an arrow (or thrown trident) from the enchanted item hits.
+# The arrow remembers its bow, so swapping items mid-flight changes nothing.
+
+blast:
+  name: Blast
+  description:
+    - '{chance}% chance for your arrow to'
+    - 'explode on hit. Breaks no blocks.'
+  rarity: epic
+  max-level: 3
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      chance: '{8 + 4 * level}'
+      cooldown: 2
+      effects:
+        - 'EXPLODE:{1 + 0.5 * level} @Victim'
+
+toxic:
+  name: Toxic
+  description:
+    - '{chance}% chance to poison what you hit.'
+  rarity: common
+  max-level: 3
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      chance: '{10 + 5 * level}'
+      effects:
+        - 'POTION:POISON:{level - 1}:{40 + 20 * level} @Victim'
+
+glacial:
+  name: Glacial
+  description:
+    - '{chance}% chance to slow and freeze'
+    - 'what you hit.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      chance: '{10 + 5 * level}'
+      effects:
+        - 'POTION:SLOWNESS:{level - 1}:{40 + 20 * level} @Victim'
+        - 'FREEZE:{80 + 40 * level} @Victim'
+
+storm_caller:
+  name: Storm Caller
+  description:
+    - '{chance}% chance to strike what you hit'
+    - 'with lightning.'
+  rarity: epic
+  max-level: 3
+  applies-to: [BOW, CROSSBOW, TRIDENT]
+  triggers:
+    - trigger: BOW
+      chance: '{5 + 3 * level}'
+      cooldown: 4
+      effects:
+        - 'LIGHTNING:{1.5 * level} @Victim'
+
+sniper:
+  name: Sniper
+  description:
+    - 'More damage when you hit from'
+    - 'further than 25 blocks.'
+  rarity: rare
+  max-level: 5
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      conditions: ['DISTANCE_ABOVE:25']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.06 * level}'
+        - 'SOUND:entity.arrow.hit_player:1:0.6 @Self'
+
+hunter:
+  name: Hunter
+  description:
+    - 'More damage to mobs.'
+  rarity: uncommon
+  max-level: 4
+  applies-to: [BOW, CROSSBOW]
+  conflicts: [marksman]
+  triggers:
+    - trigger: BOW
+      conditions: ['TARGET_IS:MOB']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.08 * level}'
+
+marksman:
+  name: Marksman
+  description:
+    - 'More damage to players.'
+  rarity: legendary
+  max-level: 4
+  applies-to: [BOW, CROSSBOW]
+  conflicts: [hunter]
+  triggers:
+    - trigger: BOW
+      conditions: ['TARGET_IS:PLAYER']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.04 * level}'
+
+withering_shot:
+  name: Withering Shot
+  description:
+    - '{chance}% chance to wither what you hit.'
+  rarity: rare
+  max-level: 2
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      chance: '{8 + 6 * level}'
+      effects:
+        - 'POTION:WITHER:{level - 1}:80 @Victim'
+
+volley:
+  name: Volley
+  description:
+    - '{chance}% chance to fire extra arrows.'
+  rarity: legendary
+  max-level: 3
+  applies-to: [BOW]
+  triggers:
+    - trigger: SHOOT
+      chance: '{10 + 5 * level}'
+      effects:
+        - 'VOLLEY:{level + 1}'
+
+recovery:
+  name: Recovery
+  description:
+    - '{chance}% chance not to use an arrow.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: SHOOT
+      chance: '{15 * level}'
+      effects:
+        - 'REFUND_AMMO'
+
+grapple:
+  name: Grapple
+  description:
+    - '{chance}% chance to pull what you hit'
+    - 'towards you.'
+  rarity: rare
+  max-level: 3
+  applies-to: [BOW, CROSSBOW, TRIDENT]
+  triggers:
+    - trigger: BOW
+      chance: '{10 + 5 * level}'
+      cooldown: 5
+      effects:
+        - 'PULL:{0.5 + 0.25 * level} @Victim'
+
+piercing_gaze:
+  name: Piercing Gaze
+  description:
+    - '{chance}% chance to make what you hit'
+    - 'glow for everyone to see.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [BOW, CROSSBOW]
+  triggers:
+    - trigger: BOW
+      chance: '{20 * level}'
+      effects:
+        - 'POTION:GLOWING:0:{60 + 40 * level} @Victim'
+
+tidal:
+  name: Tidal
+  description:
+    - 'More damage when thrown in the rain'
+    - 'and when you fight in water.'
+  rarity: rare
+  max-level: 3
+  applies-to: [TRIDENT]
+  triggers:
+    - trigger: BOW
+      conditions: ['RAINING']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.08 * level}'
+    - trigger: ATTACK
+      conditions: ['IN_WATER']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.08 * level}'

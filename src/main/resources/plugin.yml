@@ -1,0 +1,61 @@
+name: RexCustomEnchants
+version: '${project.version}'
+main: me.rexsystems.rexCustomEnchants.RexCustomEnchants
+api-version: '1.21'
+folia-supported: true
+authors: [RexSystems]
+description: Custom enchants with books, success and destroy rates, dust, scrolls, enchanter, tinkerer and alchemist
+website: https://rexsystems.me
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  rexcustomenchants:
+    description: Custom enchants
+    aliases: [ce, rce, customenchants]
+    usage: /ce [help|info|list|enchanter|tinkerer|alchemist|give|book|dust|scroll|orb|reload]
+  enchanter:
+    description: Buy random enchant books
+    aliases: [ceshop]
+  tinkerer:
+    description: Trade books and enchanted gear for dust and experience
+    aliases: [tinker]
+  alchemist:
+    description: Combine books and dust
+    aliases: [alchemy]
+  enchants:
+    description: Browse every custom enchant
+    aliases: [celist, enchantlist]
+
+permissions:
+  rexcustomenchants.*:
+    description: Everything in RexCustomEnchants
+    default: op
+    children:
+      rexcustomenchants.use: true
+      rexcustomenchants.enchanter: true
+      rexcustomenchants.tinkerer: true
+      rexcustomenchants.alchemist: true
+      rexcustomenchants.list: true
+      rexcustomenchants.admin: true
+      rexcustomenchants.reload: true
+  rexcustomenchants.use:
+    description: Apply books, dust, scrolls and orbs, and open mystery dust
+    default: true
+  rexcustomenchants.enchanter:
+    description: Use /enchanter
+    default: true
+  rexcustomenchants.tinkerer:
+    description: Use /tinkerer
+    default: true
+  rexcustomenchants.alchemist:
+    description: Use /alchemist
+    default: true
+  rexcustomenchants.list:
+    description: Use /enchants
+    default: true
+  rexcustomenchants.admin:
+    description: Give books, dust, scrolls, orbs and enchants, and get free books from /enchants
+    default: op
+  rexcustomenchants.reload:
+    description: Reload the config and enchant files
+    default: op

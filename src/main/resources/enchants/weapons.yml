@@ -1,0 +1,451 @@
+# Weapon enchants. Every .yml file in this folder is loaded, so you can add your own files.
+#
+# Format:
+#   id:
+#     name: shown on items
+#     description: lines shown on books and in /enchants. {chance}, {cooldown} and {level} are filled in.
+#     rarity: one of the rarities in config.yml
+#     max-level: 1 to 100
+#     applies-to: SWORD, AXE, MACE, TRIDENT, SPEAR, PICKAXE, SHOVEL, HOE, BOW, CROSSBOW, FISHING_ROD, SHIELD,
+#                 ELYTRA, HELMET, CHESTPLATE, LEGGINGS, BOOTS, SHEARS, or the groups WEAPON, ARMOR, TOOL, RANGED, ALL
+#     conflicts: enchant ids that can't be on the same item
+#     weight: how often it is picked among enchants of its rarity (default 10)
+#     obtainable: false keeps it out of random books, loot and the enchanting table
+#     disabled-worlds: worlds where it does nothing
+#     triggers: a list. Each has trigger, chance (percent), cooldown (seconds), conditions and effects.
+#
+# Numbers in chance, cooldown and effects can be math in braces: {level * 5}, {min(level, 3)}, {damage * 0.2}.
+# Variables: level, damage (damage triggers only), health, max_health, target_health, target_max_health, distance.
+# Effects end with a target: @Self, @Victim, @Attacker or @Nearby:<radius>.
+# See the docs for every trigger, condition and effect.
+
+lifesteal:
+  name: Lifesteal
+  description:
+    - '{chance}% chance to heal for part'
+    - 'of the damage you deal.'
+  rarity: epic
+  max-level: 5
+  applies-to: [SWORD, AXE]
+  conflicts: [reaper]
+  triggers:
+    - trigger: ATTACK
+      chance: '{6 + 2 * level}'
+      effects:
+        - 'LIFESTEAL:{8 * level}'
+        - 'PARTICLE:HEART:3 @Self'
+
+bleed:
+  name: Bleed
+  description:
+    - '{chance}% chance to make your target'
+    - 'bleed for a few seconds.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{6 + 4 * level}'
+      cooldown: 4
+      effects:
+        - 'DOT:1:{1 + level}:20 @Victim'
+        - 'SOUND:entity.player.hurt_sweet_berry_bush:0.8:1.2 @Victim'
+
+venom:
+  name: Venom
+  description:
+    - '{chance}% chance to poison your target.'
+  rarity: common
+  max-level: 3
+  applies-to: [SWORD]
+  triggers:
+    - trigger: ATTACK
+      chance: '{8 + 4 * level}'
+      effects:
+        - 'POTION:POISON:{level - 1}:{40 + 20 * level} @Victim'
+
+frostbite:
+  name: Frostbite
+  description:
+    - '{chance}% chance to slow and freeze'
+    - 'your target.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  conflicts: [inferno]
+  triggers:
+    - trigger: ATTACK
+      chance: '{8 + 4 * level}'
+      effects:
+        - 'POTION:SLOWNESS:{level - 1}:{40 + 20 * level} @Victim'
+        - 'FREEZE:{60 + 40 * level} @Victim'
+        - 'PARTICLE:SNOWFLAKE:15 @Victim'
+
+inferno:
+  name: Inferno
+  description:
+    - '{chance}% chance to set your target on fire.'
+  rarity: common
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  conflicts: [frostbite]
+  triggers:
+    - trigger: ATTACK
+      chance: '{10 + 5 * level}'
+      effects:
+        - 'IGNITE:{40 * level} @Victim'
+
+blind:
+  name: Blind
+  description:
+    - '{chance}% chance to blind your target.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD]
+  triggers:
+    - trigger: ATTACK
+      chance: '{4 + 2 * level}'
+      cooldown: 8
+      effects:
+        - 'POTION:BLINDNESS:0:{20 + 20 * level} @Victim'
+
+weakening:
+  name: Weakening
+  description:
+    - '{chance}% chance to weaken your target.'
+  rarity: common
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{6 + 3 * level}'
+      effects:
+        - 'POTION:WEAKNESS:0:{40 + 20 * level} @Victim'
+
+confusion:
+  name: Confusion
+  description:
+    - '{chance}% chance to make a player dizzy.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{4 + 2 * level}'
+      cooldown: 10
+      conditions: ['TARGET_IS:PLAYER']
+      effects:
+        - 'POTION:NAUSEA:0:{60 + 40 * level} @Victim'
+
+withering:
+  name: Withering
+  description:
+    - '{chance}% chance to wither your target.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{5 + 3 * level}'
+      effects:
+        - 'POTION:WITHER:{level - 1}:{60 + 20 * level} @Victim'
+
+cripple:
+  name: Cripple
+  description:
+    - '{chance}% chance to slow and weaken'
+    - 'your target at once.'
+  rarity: rare
+  max-level: 3
+  applies-to: [AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{4 + 3 * level}'
+      cooldown: 6
+      effects:
+        - 'POTION:SLOWNESS:1:{40 + 20 * level} @Victim'
+        - 'POTION:WEAKNESS:0:{40 + 20 * level} @Victim'
+
+paralyze:
+  name: Paralyze
+  description:
+    - '{chance}% chance to strike with lightning'
+    - 'and leave your target barely able to move.'
+  rarity: epic
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{2 + 2 * level}'
+      cooldown: 12
+      effects:
+        - 'LIGHTNING:0 @Victim'
+        - 'POTION:SLOWNESS:3:{20 * level} @Victim'
+        - 'POTION:MINING_FATIGUE:2:{20 * level} @Victim'
+
+thunderstrike:
+  name: Thunderstrike
+  description:
+    - '{chance}% chance to call lightning that'
+    - 'deals extra damage.'
+  rarity: epic
+  max-level: 3
+  applies-to: [SWORD, AXE, TRIDENT, MACE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{3 + 2 * level}'
+      cooldown: 5
+      effects:
+        - 'LIGHTNING:{1.5 * level} @Victim'
+
+executioner:
+  name: Executioner
+  description:
+    - 'Deals more damage to targets'
+    - 'below 30% health.'
+  rarity: legendary
+  max-level: 5
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['TARGET_HEALTH_BELOW:30']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.06 * level}'
+
+berserk:
+  name: Berserk
+  description:
+    - 'Deals more damage while you are'
+    - 'below 40% health.'
+  rarity: epic
+  max-level: 5
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['HEALTH_BELOW:40']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.05 * level}'
+
+cleave:
+  name: Cleave
+  description:
+    - '{chance}% chance to hit enemies'
+    - 'around your target too.'
+  rarity: epic
+  max-level: 3
+  applies-to: [AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{8 + 4 * level}'
+      cooldown: 2
+      effects:
+        - 'DAMAGE:{1 + level} @Nearby:3'
+        - 'PARTICLE:SWEEP_ATTACK:3 @Victim'
+
+undead_bane:
+  name: Undead Bane
+  description:
+    - 'Deals more damage to undead mobs.'
+  rarity: uncommon
+  max-level: 5
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['TARGET_IS:UNDEAD']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.08 * level}'
+
+monster_hunter:
+  name: Monster Hunter
+  description:
+    - 'Deals more damage to hostile mobs.'
+  rarity: rare
+  max-level: 4
+  applies-to: [SWORD, AXE, MACE]
+  conflicts: [gladiator]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['TARGET_IS:HOSTILE']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.06 * level}'
+
+gladiator:
+  name: Gladiator
+  description:
+    - 'Deals more damage to players.'
+  rarity: legendary
+  max-level: 4
+  applies-to: [SWORD, AXE, MACE]
+  conflicts: [monster_hunter]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['TARGET_IS:PLAYER']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.04 * level}'
+
+uppercut:
+  name: Uppercut
+  description:
+    - '{chance}% chance to launch your target'
+    - 'into the air.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [SWORD, AXE, MACE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{4 + 3 * level}'
+      cooldown: 6
+      effects:
+        - 'LAUNCH:{0.35 + 0.15 * level} @Victim'
+
+obliterate:
+  name: Obliterate
+  description:
+    - '{chance}% chance to knock your'
+    - 'target far back.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD, AXE, MACE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{5 + 3 * level}'
+      cooldown: 4
+      effects:
+        - 'KNOCKBACK:{0.6 + 0.3 * level} @Victim'
+
+shatter:
+  name: Shatter
+  description:
+    - '{chance}% chance to damage the armor'
+    - 'of the player you hit.'
+  rarity: rare
+  max-level: 3
+  applies-to: [AXE, MACE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{10 + 5 * level}'
+      conditions: ['TARGET_IS:PLAYER']
+      effects:
+        - 'DAMAGE_ARMOR:{level * 2} @Victim'
+
+headhunter:
+  name: Headhunter
+  description:
+    - '{chance}% chance to drop the head'
+    - 'of a player or mob you kill.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: KILL
+      chance: '{5 * level}'
+      effects:
+        - 'DROP_HEAD @Victim'
+
+wisdom:
+  name: Wisdom
+  description:
+    - 'Mobs you kill drop more experience.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [WEAPON, RANGED]
+  triggers:
+    - trigger: KILL
+      conditions: ['TARGET_IS:MOB']
+      effects:
+        - 'EXP_MULTIPLIER:{1 + 0.25 * level}'
+
+collector:
+  name: Collector
+  description:
+    - 'Drops from mobs you kill go straight'
+    - 'into your inventory.'
+  rarity: uncommon
+  max-level: 1
+  applies-to: [WEAPON, RANGED]
+  triggers:
+    - trigger: KILL
+      effects:
+        - 'TELEPATHY'
+
+greed:
+  name: Greed
+  description:
+    - '{chance}% chance to earn money'
+    - 'when you kill a mob. Needs Vault.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  triggers:
+    - trigger: KILL
+      chance: 35
+      conditions: ['TARGET_IS:MOB']
+      effects:
+        - 'MONEY:{2 * level}'
+
+reaper:
+  name: Reaper
+  description:
+    - 'Killing gives you health and a'
+    - 'short burst of strength.'
+  rarity: epic
+  max-level: 3
+  applies-to: [SWORD, AXE]
+  conflicts: [lifesteal]
+  triggers:
+    - trigger: KILL
+      cooldown: 3
+      effects:
+        - 'HEAL:{1 + level} @Self'
+        - 'POTION:STRENGTH:0:{40 * level} @Self'
+
+disarm_guard:
+  name: Guard Break
+  description:
+    - '{chance}% chance to stop the player'
+    - 'you hit from blocking for a moment.'
+  rarity: epic
+  max-level: 3
+  applies-to: [AXE]
+  triggers:
+    - trigger: ATTACK
+      chance: '{10 + 10 * level}'
+      cooldown: 8
+      conditions: ['TARGET_IS:PLAYER']
+      effects:
+        - 'POTION:MINING_FATIGUE:4:{20 * level} @Victim'
+        - 'POTION:WEAKNESS:1:{20 * level} @Victim'
+        - 'SOUND:item.shield.break:1:1 @Victim'
+
+vampire_aura:
+  name: Blood Aura
+  description:
+    - 'Each hit has {chance}% chance to drain'
+    - 'health from every enemy around you.'
+  rarity: legendary
+  max-level: 3
+  applies-to: [SWORD]
+  triggers:
+    - trigger: ATTACK
+      chance: '{2 + level}'
+      cooldown: 20
+      effects:
+        - 'DAMAGE:{level} @Nearby:4'
+        - 'HEAL:{2 * level} @Self'
+        - 'PARTICLE:DAMAGE_INDICATOR:20 @Self'
+        - 'SOUND:entity.wither.ambient:0.6:1.6 @Self'
+
+impact:
+  name: Impact
+  description:
+    - 'Deals more damage the further you fall'
+    - 'before the hit. Made for maces.'
+  rarity: rare
+  max-level: 3
+  applies-to: [MACE]
+  triggers:
+    - trigger: ATTACK
+      conditions: ['!ON_GROUND']
+      effects:
+        - 'DAMAGE_MULTIPLIER:{1 + 0.05 * level}'
+        - 'PARTICLE:EXPLOSION:1 @Victim'

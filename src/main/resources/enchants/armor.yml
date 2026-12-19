@@ -1,0 +1,374 @@
+# Armor enchants. See weapons.yml for the format.
+# PASSIVE enchants run every second while the armor is worn. Passive potions last
+# as long as the armor is worn and go away when it comes off.
+
+clarity:
+  name: Clarity
+  description:
+    - 'Night vision while worn.'
+  rarity: common
+  max-level: 1
+  applies-to: [HELMET]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:NIGHT_VISION:0 @Self'
+
+aquatic:
+  name: Aquatic
+  description:
+    - 'Breathe underwater while worn.'
+  rarity: uncommon
+  max-level: 1
+  applies-to: [HELMET]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:WATER_BREATHING:0 @Self'
+
+nourish:
+  name: Nourish
+  description:
+    - 'Slowly refills your hunger while worn.'
+  rarity: rare
+  max-level: 3
+  applies-to: [HELMET]
+  triggers:
+    - trigger: PASSIVE
+      chance: '{4 * level}'
+      effects:
+        - 'FEED:1:0.5 @Self'
+
+focus:
+  name: Focus
+  description:
+    - 'Takes less damage from players'
+    - 'holding an axe.'
+  rarity: rare
+  max-level: 4
+  applies-to: [HELMET]
+  triggers:
+    - trigger: DEFENSE
+      conditions: ['ATTACKER_HOLDING:*_AXE']
+      effects:
+        - 'DAMAGE_REDUCTION:{0.03 * level}'
+
+overload:
+  name: Overload
+  description:
+    - 'Extra hearts while worn.'
+  rarity: epic
+  max-level: 3
+  applies-to: [CHESTPLATE]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:HEALTH_BOOST:{level - 1} @Self'
+
+molten:
+  name: Molten
+  description:
+    - '{chance}% chance to set your attacker'
+    - 'on fire.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [CHESTPLATE, LEGGINGS]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{6 + 4 * level}'
+      effects:
+        - 'IGNITE:{40 * level} @Attacker'
+
+spiked:
+  name: Spiked
+  description:
+    - '{chance}% chance to hurt your attacker'
+    - 'with part of the damage you take.'
+  rarity: rare
+  max-level: 3
+  applies-to: [CHESTPLATE]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{10 + 5 * level}'
+      effects:
+        - 'REFLECT:{0.1 * level} @Attacker'
+
+armored:
+  name: Armored
+  description:
+    - 'Takes less damage from players'
+    - 'holding a sword.'
+  rarity: rare
+  max-level: 4
+  applies-to: [CHESTPLATE]
+  triggers:
+    - trigger: DEFENSE
+      conditions: ['ATTACKER_HOLDING:*_SWORD']
+      effects:
+        - 'DAMAGE_REDUCTION:{0.03 * level}'
+
+last_stand:
+  name: Last Stand
+  description:
+    - 'Below 25% health you get resistance'
+    - 'and regeneration. {cooldown}s cooldown.'
+  rarity: legendary
+  max-level: 3
+  applies-to: [CHESTPLATE]
+  triggers:
+    - trigger: DEFENSE
+      cooldown: '{90 - 15 * level}'
+      conditions: ['HEALTH_BELOW:25']
+      effects:
+        - 'POTION:RESISTANCE:{level - 1}:100 @Self'
+        - 'POTION:REGENERATION:1:{60 + 20 * level} @Self'
+        - 'SOUND:item.totem.use:0.6:1.4 @Self'
+        - 'ACTIONBAR:<gold><bold>Last Stand!</bold> @Self'
+
+fire_ward:
+  name: Fire Ward
+  description:
+    - 'Fire resistance while worn.'
+  rarity: rare
+  max-level: 1
+  applies-to: [LEGGINGS]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:FIRE_RESISTANCE:0 @Self'
+
+valor:
+  name: Valor
+  description:
+    - 'Takes a little less damage from'
+    - 'every hit.'
+  rarity: epic
+  max-level: 5
+  applies-to: [LEGGINGS]
+  triggers:
+    - trigger: DEFENSE
+      effects:
+        - 'DAMAGE_REDUCTION:{0.025 * level}'
+
+frozen:
+  name: Frozen
+  description:
+    - '{chance}% chance to slow your attacker.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [LEGGINGS, CHESTPLATE]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{6 + 4 * level}'
+      effects:
+        - 'POTION:SLOWNESS:{level - 1}:{40 + 20 * level} @Attacker'
+
+ender_shift:
+  name: Ender Shift
+  description:
+    - 'Below 30% health you turn invisible'
+    - 'and fast for a moment. {cooldown}s cooldown.'
+  rarity: epic
+  max-level: 3
+  applies-to: [LEGGINGS]
+  triggers:
+    - trigger: DEFENSE
+      cooldown: '{75 - 15 * level}'
+      conditions: ['HEALTH_BELOW:30']
+      effects:
+        - 'POTION:SPEED:{level}:100 @Self'
+        - 'POTION:INVISIBILITY:0:{40 + 20 * level} @Self'
+        - 'PARTICLE:PORTAL:40 @Self'
+        - 'SOUND:entity.enderman.teleport:1:1 @Self'
+
+swiftness:
+  name: Swiftness
+  description:
+    - 'Speed while worn.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [BOOTS]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:SPEED:{level - 1} @Self'
+
+springs:
+  name: Springs
+  description:
+    - 'Jump higher while worn.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [BOOTS]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:JUMP_BOOST:{level - 1} @Self'
+
+cushion:
+  name: Cushion
+  description:
+    - 'Takes less fall damage.'
+  rarity: rare
+  max-level: 3
+  applies-to: [BOOTS]
+  triggers:
+    - trigger: FALL
+      effects:
+        - 'DAMAGE_REDUCTION:{0.25 * level}'
+
+evasion:
+  name: Evasion
+  description:
+    - '{chance}% chance to dodge a hit completely.'
+  rarity: legendary
+  max-level: 3
+  applies-to: [BOOTS]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{2 * level}'
+      cooldown: 3
+      effects:
+        - 'CANCEL_EVENT'
+        - 'PARTICLE:CLOUD:10 @Self'
+        - 'ACTIONBAR:<aqua>Dodged! @Self'
+
+stomp:
+  name: Stomp
+  description:
+    - 'Landing from a fall hurts the'
+    - 'enemies around you.'
+  rarity: epic
+  max-level: 3
+  applies-to: [BOOTS]
+  triggers:
+    - trigger: FALL
+      cooldown: 4
+      effects:
+        - 'DAMAGE:{damage * 0.5 * level} @Nearby:3'
+        - 'DAMAGE_REDUCTION:{0.2 * level}'
+        - 'PARTICLE:EXPLOSION:1 @Self'
+
+regrowth:
+  name: Regrowth
+  description:
+    - '{chance}% chance to heal when hit.'
+  rarity: rare
+  max-level: 3
+  applies-to: [ARMOR]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{3 * level}'
+      cooldown: 2
+      effects:
+        - 'HEAL:{1 + level} @Self'
+        - 'PARTICLE:HAPPY_VILLAGER:8 @Self'
+
+angelic:
+  name: Angelic
+  description:
+    - 'Slowly heals you while worn.'
+  rarity: epic
+  max-level: 5
+  applies-to: [ARMOR]
+  triggers:
+    - trigger: PASSIVE
+      chance: '{2 * level}'
+      effects:
+        - 'HEAL:1 @Self'
+
+hardened:
+  name: Hardened
+  description:
+    - '{chance}% chance not to lose durability.'
+  rarity: common
+  max-level: 3
+  applies-to: [ARMOR, SHIELD, ELYTRA]
+  triggers:
+    - trigger: ITEM_DAMAGE
+      chance: '{12 * level}'
+      effects:
+        - 'CANCEL_EVENT'
+
+infernal_ward:
+  name: Infernal Ward
+  description:
+    - 'Takes less fire and lava damage.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [ARMOR]
+  triggers:
+    - trigger: FIRE
+      effects:
+        - 'DAMAGE_REDUCTION:{0.15 * level}'
+
+blast_ward:
+  name: Blast Ward
+  description:
+    - 'Takes less explosion damage.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [ARMOR]
+  triggers:
+    - trigger: EXPLOSION
+      effects:
+        - 'DAMAGE_REDUCTION:{0.12 * level}'
+
+deflect:
+  name: Deflect
+  description:
+    - 'Takes less damage from arrows'
+    - 'and other projectiles.'
+  rarity: rare
+  max-level: 3
+  applies-to: [ARMOR]
+  triggers:
+    - trigger: PROJECTILE_DEFENSE
+      effects:
+        - 'DAMAGE_REDUCTION:{0.08 * level}'
+
+cleanse:
+  name: Cleanse
+  description:
+    - 'Crouch to clear bad effects.'
+    - '{cooldown}s cooldown.'
+  rarity: epic
+  max-level: 3
+  applies-to: [HELMET]
+  triggers:
+    - trigger: SNEAK
+      cooldown: '{70 - 15 * level}'
+      effects:
+        - 'CURE @Self'
+        - 'PARTICLE:HAPPY_VILLAGER:12 @Self'
+        - 'SOUND:block.beacon.power_select:0.6:1.5 @Self'
+
+guardian:
+  name: Guardian
+  description:
+    - 'Bash your attacker back while blocking.'
+  rarity: rare
+  max-level: 3
+  applies-to: [SHIELD]
+  triggers:
+    - trigger: DEFENSE
+      chance: '{15 * level}'
+      cooldown: 2
+      conditions: ['BLOCKING']
+      effects:
+        - 'KNOCKBACK:{0.4 + 0.2 * level} @Attacker'
+
+phoenix:
+  name: Phoenix
+  description:
+    - 'On death, burst into flames that'
+    - 'burn everyone around you.'
+  rarity: legendary
+  max-level: 2
+  applies-to: [CHESTPLATE]
+  triggers:
+    - trigger: DEATH
+      effects:
+        - 'IGNITE:{80 * level} @Nearby:4'
+        - 'PARTICLE:FLAME:60 @Self'
+        - 'SOUND:entity.blaze.death:1:0.8 @Self'

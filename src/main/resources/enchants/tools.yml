@@ -1,0 +1,247 @@
+# Tool enchants. See weapons.yml for the format.
+# Area and vein mining break every extra block as the player, so claim, region and
+# mine plugins (WorldGuard, GriefPrevention, RexMines and others) see every block.
+
+telepathy:
+  name: Telepathy
+  description:
+    - 'Mined blocks go straight into'
+    - 'your inventory.'
+  rarity: uncommon
+  max-level: 1
+  applies-to: [TOOL]
+  triggers:
+    - trigger: MINING
+      effects:
+        - 'TELEPATHY'
+
+smelting:
+  name: Smelting
+  description:
+    - 'Mined ores and blocks come out smelted.'
+  rarity: rare
+  max-level: 1
+  applies-to: [PICKAXE, SHOVEL, AXE]
+  triggers:
+    - trigger: MINING
+      effects:
+        - 'AUTO_SMELT'
+        - 'PARTICLE:FLAME:4'
+
+explosive:
+  name: Explosive
+  description:
+    - '{chance}% chance to break the blocks'
+    - 'around the one you mine.'
+  rarity: epic
+  max-level: 3
+  applies-to: [PICKAXE, SHOVEL]
+  conflicts: [excavator, vein_miner]
+  triggers:
+    - trigger: MINING
+      chance: '{10 + 10 * level}'
+      effects:
+        - 'AREA_MINE:1'
+        - 'PARTICLE:EXPLOSION:1'
+        - 'SOUND:entity.generic.explode:0.4:1.4'
+
+excavator:
+  name: Excavator
+  description:
+    - 'Mines 3x3 every time. Level 2 mines'
+    - '3x3 two blocks deep.'
+  rarity: legendary
+  max-level: 2
+  applies-to: [PICKAXE, SHOVEL]
+  conflicts: [explosive, vein_miner]
+  weight: 6
+  triggers:
+    - trigger: MINING
+      conditions: ['!SNEAKING']
+      effects:
+        - 'AREA_MINE:1:{level}'
+
+vein_miner:
+  name: Vein Miner
+  description:
+    - 'Mines a whole vein of ore at once.'
+    - 'Crouch to mine one block.'
+  rarity: epic
+  max-level: 3
+  applies-to: [PICKAXE]
+  conflicts: [explosive, excavator]
+  triggers:
+    - trigger: MINING
+      conditions: ['BLOCK:*_ORE,ANCIENT_DEBRIS', '!SNEAKING']
+      effects:
+        - 'VEIN_MINE:{8 * level}'
+
+lumberjack:
+  name: Lumberjack
+  description:
+    - 'Chops down the whole tree at once.'
+    - 'Crouch to chop one log.'
+  rarity: epic
+  max-level: 3
+  applies-to: [AXE]
+  triggers:
+    - trigger: MINING
+      conditions: ['BLOCK:*_LOG,*_STEM', '!SNEAKING']
+      effects:
+        - 'VEIN_MINE:{16 + 16 * level}'
+
+haste:
+  name: Haste
+  description:
+    - 'Mine faster while held.'
+  rarity: common
+  max-level: 3
+  applies-to: [TOOL]
+  triggers:
+    - trigger: PASSIVE
+      effects:
+        - 'POTION:HASTE:{level - 1} @Self'
+
+scholar:
+  name: Scholar
+  description:
+    - 'Blocks you mine drop more experience.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [PICKAXE]
+  triggers:
+    - trigger: MINING
+      effects:
+        - 'EXP_MULTIPLIER:{1 + 0.3 * level}'
+
+prosperity:
+  name: Prosperity
+  description:
+    - '{chance}% chance to double the drops'
+    - 'of ores and crops.'
+  rarity: epic
+  max-level: 3
+  applies-to: [PICKAXE, HOE]
+  triggers:
+    - trigger: MINING
+      chance: '{4 * level}'
+      conditions: ['BLOCK:*_ORE,ANCIENT_DEBRIS,WHEAT,CARROTS,POTATOES,BEETROOTS,NETHER_WART,AMETHYST_CLUSTER']
+      effects:
+        - 'DOUBLE_DROPS:2'
+
+prospector:
+  name: Prospector
+  description:
+    - '{chance}% chance to earn money for'
+    - 'every ore you mine. Needs Vault.'
+  rarity: rare
+  max-level: 3
+  applies-to: [PICKAXE]
+  triggers:
+    - trigger: MINING
+      chance: '{10 * level}'
+      conditions: ['BLOCK:*_ORE,ANCIENT_DEBRIS']
+      effects:
+        - 'MONEY:{0.5 * level}'
+
+treasure:
+  name: Treasure
+  description:
+    - '{chance}% chance to find extra experience'
+    - 'in any block you mine.'
+  rarity: common
+  max-level: 3
+  applies-to: [PICKAXE, SHOVEL]
+  triggers:
+    - trigger: MINING
+      chance: '{3 * level}'
+      effects:
+        - 'EXP:{2 + level}'
+
+harvester:
+  name: Harvester
+  description:
+    - 'Crops you break replant themselves.'
+  rarity: uncommon
+  max-level: 1
+  applies-to: [HOE]
+  triggers:
+    - trigger: MINING
+      conditions: ['BLOCK:WHEAT,CARROTS,POTATOES,BEETROOTS,NETHER_WART']
+      effects:
+        - 'REPLANT'
+
+self_repair:
+  name: Self Repair
+  description:
+    - 'Slowly repairs itself while held or worn.'
+  rarity: rare
+  max-level: 3
+  applies-to: [ALL]
+  triggers:
+    - trigger: PASSIVE
+      chance: '{10 * level}'
+      effects:
+        - 'REPAIR:1'
+
+durable:
+  name: Durable
+  description:
+    - '{chance}% chance not to lose durability.'
+  rarity: common
+  max-level: 3
+  applies-to: [TOOL, WEAPON, RANGED, FISHING_ROD, SHEARS]
+  triggers:
+    - trigger: ITEM_DAMAGE
+      chance: '{12 * level}'
+      effects:
+        - 'CANCEL_EVENT'
+
+angler:
+  name: Angler
+  description:
+    - 'Catches give extra experience.'
+  rarity: uncommon
+  max-level: 3
+  applies-to: [FISHING_ROD]
+  triggers:
+    - trigger: FISHING
+      effects:
+        - 'EXP:{2 * level}'
+
+lucky_catch:
+  name: Lucky Catch
+  description:
+    - '{chance}% chance to catch two at once.'
+  rarity: rare
+  max-level: 3
+  applies-to: [FISHING_ROD]
+  triggers:
+    - trigger: FISHING
+      chance: '{8 * level}'
+      effects:
+        - 'DOUBLE_DROPS:2'
+
+fish_fry:
+  name: Fish Fry
+  description:
+    - 'Fish come out already cooked.'
+  rarity: common
+  max-level: 1
+  applies-to: [FISHING_ROD]
+  triggers:
+    - trigger: FISHING
+      effects:
+        - 'AUTO_SMELT'
+
+reel:
+  name: Reel
+  description:
+    - 'Catches go straight into your inventory.'
+  rarity: uncommon
+  max-level: 1
+  applies-to: [FISHING_ROD]
+  triggers:
+    - trigger: FISHING
+      effects:
+        - 'TELEPATHY'

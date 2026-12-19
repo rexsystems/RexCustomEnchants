@@ -35,7 +35,7 @@ import java.util.List;
 public final class RexCustomEnchants extends JavaPlugin {
 
     /** bStats plugin id. 0 turns metrics off until an id is registered on bstats.org. */
-    private static final int BSTATS_PLUGIN_ID = 0;
+    private static final int BSTATS_PLUGIN_ID = 36151;
 
     private static final List<String> DEFAULT_ENCHANT_FILES = List.of(
             "enchants/weapons.yml", "enchants/armor.yml", "enchants/tools.yml", "enchants/ranged.yml");

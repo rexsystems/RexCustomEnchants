@@ -115,6 +115,7 @@ public final class CombatListener implements Listener {
         if (damager instanceof Player attacker && attacker != victim
                 && (event.getCause() == EntityDamageEvent.DamageCause.ENTITY_ATTACK
                 || event.getCause() == EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK)) {
+            lastShots.remove(victim.getUniqueId());
             EffectContext ctx = new EffectContext(plugin, Trigger.ATTACK, attacker, shared);
             ctx.victim = victim;
             ctx.event = event;

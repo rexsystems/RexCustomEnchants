@@ -114,16 +114,31 @@ public final class VanillaListener implements Listener {
             event.setResult(null);
             return;
         }
-        ItemStack result = event.getResult();
-        if (ItemService.isEmpty(result) || !plugin.settings().grindstoneRemove) {
+        if (!plugin.settings().grindstoneRemove) {
             return;
         }
-        if (items().hasEnchants(result) || items().bonusSlots(result) != 0 || items().isProtected(result)
-                || items().isHoly(result)) {
+        ItemStack result = event.getResult();
+        if (ItemService.isEmpty(result)) {
+            // Vanilla gives nothing for an item with only custom enchants: offer it stripped.
+            ItemStack single = ItemService.isEmpty(upper) ? lower : ItemService.isEmpty(lower) ? upper : null;
+            if (single == null || !hasCustomData(single)) {
+                return;
+            }
+            ItemStack out = single.clone();
+            items().strip(out);
+            event.setResult(out);
+            return;
+        }
+        if (hasCustomData(result)) {
             ItemStack out = result.clone();
             items().strip(out);
             event.setResult(out);
         }
+    }
+
+    private boolean hasCustomData(ItemStack item) {
+        return items().hasEnchants(item) || items().bonusSlots(item) != 0 || items().isProtected(item)
+                || items().isHoly(item);
     }
 
     @EventHandler(priority = EventPriority.HIGH)

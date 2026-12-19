@@ -1,0 +1,15 @@
+{
+  "title": "RexCustomEnchants",
+  "slug": "rexcustomenchants",
+  "summary": "87 custom enchants for Paper, Purpur and Folia, with books that have success and destroy rates, dust, scrolls, slot orbs, an enchanter and a tinkerer. Every enchant is plain YAML you can edit.",
+  "categories": [
+    "equipment",
+    "magic"
+  ],
+  "loaders": [
+    "paper",
+    "purpur",
+    "folia"
+  ],
+  "min_game_version": "1.21"
+}

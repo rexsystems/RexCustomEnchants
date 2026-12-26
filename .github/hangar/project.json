@@ -1,0 +1,26 @@
+{
+  "name": "RexCustomEnchants",
+  "repo": "rexsystems/RexCustomEnchants",
+  "description": "Custom enchants with books, success and destroy rates, dust, scrolls, enchanter, tinkerer and alchemist",
+  "category": "gameplay",
+  "keywords": [
+    "enchants",
+    "customenchants",
+    "enchantments",
+    "books"
+  ],
+  "tags": [
+    "SUPPORTS_FOLIA"
+  ],
+  "files": [
+    {
+      "glob": "target/*.jar",
+      "platforms": [
+        "PAPER"
+      ]
+    }
+  ],
+  "min_versions": {
+    "PAPER": "1.21"
+  }
+}
